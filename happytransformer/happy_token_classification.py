@@ -34,25 +34,7 @@ class HappyTokenClassification(HappyTransformer):
         :param text: Text that contains tokens to be classified
         :return:
         """
-
-        # loads pipeline if it hasn't been loaded already.
-        self._load_pipeline()
-
-        if not isinstance(text, str):
-            raise ValueError('the "text" argument must be a single string')
-        results = self._pipeline(text)
-
-        return [
-            TokenClassificationResult(
-                word=answer["word"],
-                score=answer["score"],
-                entity=answer["entity"],
-                index=answer["index"],
-                start=answer["start"],
-                end=answer["end"],
-            )
-            for answer in results
-        ]
+        pass
 
 
     def train(self, input_filepath, args=None, eval_filepath: str = ""):

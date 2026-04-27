@@ -26,24 +26,7 @@ class HappyNextSentence(HappyTransformer):
 
     def predict_next_sentence(self, sentence_a: str, sentence_b: str) -> float:
 
-        if not self._on_device:
-            self.model.to(self.device)
-            self._on_device= True
-
-        encoded = self.tokenizer(sentence_a, sentence_b, return_tensors='pt')
-        encoded.to(self.device)
-
-        with torch.no_grad():
-            scores = self.model(encoded['input_ids'], token_type_ids=encoded['token_type_ids']).logits[0]
-
-        probabilities = torch.softmax(scores, dim=0)
-        # probability that sentence B follows sentence A
-        score = probabilities[0].item()
-
-        if self.device.type == 'cuda':
-            torch.cuda.empty_cache()
-
-        return score
+        pass
 
     def train(self, input_filepath,  args=None,  eval_filepath: str = ""):
         raise NotImplementedError("train() is currently not available")

@@ -22,34 +22,13 @@ def tok_text_gen_mlm(tokenizer: PreTrainedTokenizer, dataset: Dataset, args: Uni
         max_input_length= args.max_length
 
     def tokenize_function(example):
-        texts = example["text"]
-        # Add newlines back that were removed from load_dataset().
-        texts = [case + "\n" for case in texts[:]]
-        return tokenizer(texts)
+        pass
 
     tokenized_dataset = dataset.map(tokenize_function, batched=True,
                                       remove_columns=["text"])
 
     def group_texts(examples):
-        concatenated_examples = {k: sum(examples[k], []) for k in examples.keys()}
-        total_length = len(concatenated_examples[list(examples.keys())[0]])
-        output_length = (total_length // max_input_length) * max_input_length
-
-        # if  total_length is less than the max_input_length length
-        # then it causes an error unless the code below is used.
-        # this is due to total_length being truncated to 0
-        if output_length == 0:
-            output_length = total_length
-
-        result = {
-            k: [t[i: i + max_input_length] for i in range(0, output_length, max_input_length)]
-            for k, t in concatenated_examples.items()
-        }
-
-        if not mlm:
-            # Masked language models don't need labels. Text generation models do
-            result["labels"] = result["input_ids"].copy()
-        return result
+        pass
 
     tokenized_dataset = tokenized_dataset.map(
         group_texts,
@@ -66,11 +45,7 @@ def csv_tok_text_gen_mlm(tokenizer: PreTrainedTokenizer, dataset: Dataset, args:
         max_input_length = args.max_length
 
     def tokenize_function(example):
-        texts = example["text"]
-        toks = tokenizer(texts, padding="max_length", truncation=True, max_length=max_input_length)
-        if not mlm:
-            toks["labels"] = toks["input_ids"]
-        return toks
+        pass
 
     dataset= dataset.map(tokenize_function,
                 batched=True,
@@ -170,7 +145,5 @@ ZERO_3_SETTINGS = {
 
 class FistStep(TrainerCallback):
     def on_step_begin(self, args, state, control, **kwargs):
-        if state.global_step == 0:
-            control.should_log = True
-            control.should_evaluate = True
+        pass
 

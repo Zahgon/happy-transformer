@@ -63,38 +63,14 @@ class HappyTransformer():
         # HappyTextClassification is the only class that overwrites
         # this as we need to specify number of labels.
 
-        config = AutoConfig.from_pretrained(model_name_path, token=use_auth_token, trust_remote_code=trust_remote_code)
-        model = model_class.from_pretrained(model_name_path, config=config, token=use_auth_token, trust_remote_code=trust_remote_code)
-        tokenizer = AutoTokenizer.from_pretrained(model_name_path, token=use_auth_token, trust_remote_code=trust_remote_code)
-
-        return config, tokenizer, model
+        pass
 
     def _get_logger(self) :
-        logger = logging.getLogger(__name__)
-        handler = logging.StreamHandler()
-        handler.addFilter(logging.Filter('happytransformer'))
-        logging.basicConfig(
-            format='%(asctime)s - %(levelname)s - %(name)s -   %(message)s',
-            datefmt='%m/%d/%Y %H:%M:%S',
-            level=logging.INFO,
-            handlers=[handler]
-        )
-        return logger
+        pass
 
 
     def __get_device(self):
-        device = None
-        if torch.backends.mps.is_available():
-            if torch.backends.mps.is_built():
-                device = torch.device("mps")
-
-        if torch.cuda.is_available():
-            device = torch.device("cuda:0")
-
-        if not device:
-            device = torch.device("cpu")
-
-        return device
+        pass
 
     def train(self, input_filepath: str ,  args: TrainArgs, eval_filepath: str = "",):
 
@@ -192,8 +168,7 @@ class HappyTransformer():
         raise NotImplementedError()
 
     def save(self, path):
-        self.model.save_pretrained(path)
-        self.tokenizer.save_pretrained(path)
+        pass
 
     ######## Data Preprocessing ########
     def _preprocess_data_train(self, input_filepath, eval_filepath, args: TrainArgs):
@@ -362,14 +337,7 @@ class HappyTransformer():
 
 
     def push(self, repo_name, private=True):
-        self.logger.info("Pushing model...")
-        self.model.push_to_hub(repo_name, private=private)
-
-        self.logger.info("Pushing tokenizer...")
-        self.tokenizer.push_to_hub(repo_name, private=private)
-
-        self.logger.info("Pushing config...")
-        self.config.push_to_hub(repo_name, private=private)
+        pass
 
     def _check_file_type(self, file_path):
         split_path = os.path.splitext(file_path)

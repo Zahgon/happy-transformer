@@ -49,67 +49,15 @@ class HappyGeneration(HappyTransformer):
 
 
     def __assert_default_text_is_val(self, text):
-        if not isinstance(text, str):
-            raise ValueError("The text input must be a string")
-        if not text:
-            raise ValueError("The text input must have at least one character")
+        pass
 
 
     def generate_text(self, text: str, args: GENSettings=GENSettings()) -> GenerationResult:
-        deprecated_args = []
-        if args.bad_words:
-            deprecated_args.append("bad_words")
-        if args.early_stopping:
-            deprecated_args.append("early_stopping")
-        if args.no_repeat_ngram_size:
-            deprecated_args.append("no_repeat_ngram_size")
-        if args.num_beams >1:
-            deprecated_args.append("num_beams")
-
-        if deprecated_args:
-            if len(deprecated_args) == 1:
-                args_str = deprecated_args[0]
-                self.logger.warning(f"{args_str} is deprecated and will have no effect in version 4.0.0")
-
-            elif len(deprecated_args) == 2:
-                self.logger.warning(f"{deprecated_args[0]} and {deprecated_args[1]} are deprecated and will have no effect in version 4.0.0")
-
-            else:
-                output_string = ""
-                for i in range(len(deprecated_args) -1):
-                    output_string += f"{deprecated_args[i]}, "
-                output_string += f"and {deprecated_args[-1]}"
-                self.logger.warning(f"{output_string} are deprecated and will have no effect in version 4.0.0")
-
-
-
-        # loads pipeline if it hasn't been loaded already.
-        self._load_pipeline()
-
-        self.__assert_default_text_is_val(text)
-
-        if args.bad_words:
-            bad_words_ids = [self.tokenizer(" "+phrase.strip()).input_ids for phrase in args.bad_words]
-        else:
-            bad_words_ids = None
-
-        output = self._pipeline(text, min_new_tokens=args.min_length,
-                                return_full_text=False,
-                                max_new_tokens= args.max_length,
-                                do_sample=args.do_sample,
-                                early_stopping=args.early_stopping,
-                                num_beams=args.num_beams,
-                                temperature=args.temperature,
-                                top_k=args.top_k,
-                                no_repeat_ngram_size=args.no_repeat_ngram_size,
-                                top_p=args.top_p,
-                                bad_words_ids=bad_words_ids
-                                )
-        return GenerationResult(text=output[0]['generated_text'])
+        pass
 
 
     def __post_process_generated_text(self, result, text):
-        return result[len(text):]
+        pass
 
 
     def train(self, input_filepath: str,  args: GENTrainArgs =GENTrainArgs(), eval_filepath: str =""):

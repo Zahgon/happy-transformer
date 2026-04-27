@@ -45,54 +45,13 @@ class HappyTextToText(HappyTransformer):
 
 
     def __assert_default_text_is_val(self, text):
-        if not isinstance(text, str):
-            raise ValueError("The text input must be a string")
-        if not text:
-            raise ValueError("The text input must have at least one character")
+        pass
 
 
     def generate_text(self, text: str,
                       args: TTSettings = TTSettings()) -> TextToTextResult:
 
-        deprecated_args = []
-        if args.early_stopping:
-            deprecated_args.append("early_stopping")
-        if args.no_repeat_ngram_size:
-            deprecated_args.append("no_repeat_ngram_size")
-        if args.num_beams >1:
-            deprecated_args.append("num_beams")
-
-        if deprecated_args:
-            if len(deprecated_args) == 1:
-                args_str = deprecated_args[0]
-                self.logger.warning(f"{args_str} is deprecated and will have no effect in version 4.0.0")
-
-            elif len(deprecated_args) == 2:
-                self.logger.warning(f"{deprecated_args[0]} and {deprecated_args[1]} is deprecated and will have no effect in version 4.0.0")
-
-            else:
-                output_string = ""
-                for i in range(len(deprecated_args) -1):
-                    output_string += f"{deprecated_args[i]}, "
-                output_string += f"and {deprecated_args[-1]}"
-                self.logger.warning(f"{output_string} are deprecated and will have no effect in version 4.0.0")
-
-        # loads pipeline if it hasn't been loaded already.
-        self._load_pipeline()
-
-        self.__assert_default_text_is_val(text)
-
-        output = self._pipeline(text, min_length=args.min_length,
-                                max_length=args.max_length,
-                                do_sample=args.do_sample,
-                                early_stopping=args.early_stopping,
-                                num_beams=args.num_beams,
-                                temperature=args.temperature,
-                                top_k=args.top_k,
-                                no_repeat_ngram_size=args.no_repeat_ngram_size,
-                                top_p=args.top_p,
-                                )
-        return TextToTextResult(text=output[0]['generated_text'])
+        pass
 
     def train(self, input_filepath, args: TTTrainArgs=TTTrainArgs(),  eval_filepath: str = ""):
         super(HappyTextToText, self).train(input_filepath, args, eval_filepath)
@@ -117,13 +76,7 @@ class HappyTextToText(HappyTransformer):
             max_output_length = args.max_output_length
 
         def __preprocess_function(examples):
-            model_inputs = self.tokenizer(examples["input"], max_length=max_input_length, truncation=True)
-
-            # Setup the tokenizer for targets
-            labels = self.tokenizer(examples["target"], max_length=max_output_length, truncation=True)
-
-            model_inputs["labels"] = labels["input_ids"]
-            return model_inputs
+            pass
 
         tok_dataset = raw_dataset.map(
             __preprocess_function,

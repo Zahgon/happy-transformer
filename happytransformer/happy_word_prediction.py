@@ -44,28 +44,7 @@ class HappyWordPrediction(HappyTransformer):
         top_k describes number of targets to return*
         *top_k does not apply if targets is supplied
         """
-
-        # loads pipeline if it hasn't been loaded already.
-        self._load_pipeline()
-
-
-        if not isinstance(text, str):
-            raise ValueError('the "text" argument must be a single string')
-
-        text_for_pipeline = self.adaptor.preprocess_mask_text(text)
-        answers = self._pipeline(
-            text_for_pipeline,
-            targets=targets, top_k=top_k
-        )
-
-        fix_token = self.adaptor.postprocess_mask_prediction_token
-        return [
-            WordPredictionResult(
-                token=fix_token(answer["token_str"]),
-                score=answer["score"]
-            )
-            for answer in answers
-        ]
+        pass
 
     def train(self, input_filepath: str,  args: WPTrainArgs =WPTrainArgs(), eval_filepath: str = ""):
         super(HappyWordPrediction, self).train(input_filepath, args, eval_filepath)
@@ -85,8 +64,7 @@ class HappyWordPrediction(HappyTransformer):
                                         mlm=True)
             else:
                 def tokenize_function(example):
-                    return self.tokenizer(example["text"],
-                                     add_special_tokens=True, truncation=True)
+                    pass
 
                 tokenized_dataset = raw_dataset.map(tokenize_function, batched=True,
                                                 remove_columns=["text"])
