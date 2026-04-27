@@ -29,10 +29,10 @@ class HappyNextSentence(HappyTransformer):
         pass
 
     def train(self, input_filepath,  args=None,  eval_filepath: str = ""):
-        raise NotImplementedError("train() is currently not available")
+        pass
 
     def eval(self, input_filepath, args=None):
-        raise NotImplementedError("eval() is currently not available")
+        pass
 
     def test(self, input_filepath, args=None):
-        raise NotImplementedError("test() is currently not available")
+        pass

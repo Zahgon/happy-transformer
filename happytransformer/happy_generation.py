@@ -61,22 +61,16 @@ class HappyGeneration(HappyTransformer):
 
 
     def train(self, input_filepath: str,  args: GENTrainArgs =GENTrainArgs(), eval_filepath: str =""):
-        super(HappyGeneration, self).train(input_filepath, args, eval_filepath)
+        pass
 
     def eval(self, input_filepath: str, args: GENEvalArgs =GENEvalArgs()) -> EvalResult:
-        return super(HappyGeneration, self).eval(input_filepath, args)
+        pass
 
     def test(self, input_filepath, args=None):
-        raise NotImplementedError("test() is currently not available")
+        pass
 
     def _tok_function(self, raw_dataset: Dataset, args: Union[GENTrainArgs, GENEvalArgs], file_type: str) -> Dataset:
 
-        if file_type == "text":
-            return tok_text_gen_mlm(tokenizer=self.tokenizer, dataset=raw_dataset,  args=args,
-                                           mlm=False)
-        else:
-            return csv_tok_text_gen_mlm(tokenizer=self.tokenizer, dataset=raw_dataset, args=args,
-                                        mlm=False,
-                                        )
+        pass
 
 

@@ -47,31 +47,15 @@ class HappyWordPrediction(HappyTransformer):
         pass
 
     def train(self, input_filepath: str,  args: WPTrainArgs =WPTrainArgs(), eval_filepath: str = ""):
-        super(HappyWordPrediction, self).train(input_filepath, args, eval_filepath)
+        pass
 
     def eval(self, input_filepath, args: WPEvalArgs = WPEvalArgs()) -> EvalResult:
-        return super(HappyWordPrediction, self).eval(input_filepath, args)
+        pass
 
 
     def test(self, input_filepath, args=None):
-        raise NotImplementedError("test() is currently not available")
+        pass
 
     def _tok_function(self, raw_dataset, args: Union[WPTrainArgs, WPEvalArgs], file_type: str) -> Dataset:
 
-        if file_type == "text":
-            if not args.line_by_line:
-                return tok_text_gen_mlm(tokenizer=self.tokenizer, dataset=raw_dataset, args=args,
-                                        mlm=True)
-            else:
-                def tokenize_function(example):
-                    pass
-
-                tokenized_dataset = raw_dataset.map(tokenize_function, batched=True,
-                                                remove_columns=["text"])
-                return tokenized_dataset
-        else:
-            return csv_tok_text_gen_mlm(tokenizer=self.tokenizer,
-                                        dataset=raw_dataset,
-                                        args=args,
-                                        mlm=True
-                                        )
+        pass

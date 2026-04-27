@@ -54,34 +54,15 @@ class HappyTextToText(HappyTransformer):
         pass
 
     def train(self, input_filepath, args: TTTrainArgs=TTTrainArgs(),  eval_filepath: str = ""):
-        super(HappyTextToText, self).train(input_filepath, args, eval_filepath)
+        pass
 
     def eval(self, input_filepath, args=TTEvalArgs()) -> EvalResult:
-        return super(HappyTextToText, self).eval(input_filepath, args)
+        pass
 
     def test(self, input_filepath, args=TTTestArgs):
-        raise NotImplementedError("test() is currently not available")
+        pass
 
 
     def _tok_function(self, raw_dataset, args: Union[TTTrainArgs, TTEvalArgs], file_type: str) -> Dataset:
 
-        if not args.max_input_length:
-            max_input_length = self.tokenizer.model_max_length
-        else:
-            max_input_length = args.max_input_length
-
-        if not args.max_output_length:
-            max_output_length =  self.tokenizer.model_max_length
-        else:
-            max_output_length = args.max_output_length
-
-        def __preprocess_function(examples):
-            pass
-
-        tok_dataset = raw_dataset.map(
-            __preprocess_function,
-            batched=True,
-            remove_columns=["input", "target"],
-        )
-
-        return tok_dataset
+        pass

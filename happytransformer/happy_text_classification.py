@@ -36,66 +36,25 @@ class HappyTextClassification(HappyTransformer):
     def classify_text(self, text: str) -> TextClassificationResult:
 
         # loads pipeline if it hasn't been loaded already.
-        self._load_pipeline()
-
-        # Blocking allowing a for a list of strings
-        if not isinstance(text, str):
-            raise ValueError("the \"text\" argument must be a single string")
-        results = self._pipeline(text)
-        # we do not support predicting a list of  texts, so only first prediction is relevant
-        first_result = results[0]
-
-        return TextClassificationResult(label=first_result["label"], score=first_result["score"])
+        pass
 
     def train(self, input_filepath: str, args: TCTrainArgs =TCTrainArgs(), eval_filepath: str = ""):
-        super(HappyTextClassification, self).train(input_filepath, args, eval_filepath)
+        pass
 
 
     def eval(self, input_filepath, args: TCEvalArgs =TCEvalArgs()) -> EvalResult:
-        return super(HappyTextClassification, self).eval(input_filepath, args)
+        pass
 
 
     def test(self, input_filepath, args=TCTestArgs()):
-        self.logger.warning(f"HappyTextClassification.test() is deprecated and will be removed in version 4.0.0.")
-
-        if type(args) == dict:
-            raise ValueError("#todo")
-
-        contexts = self._get_data(input_filepath, test_data=True)
-
-        return [
-            self.classify_text(context)
-            for context in tqdm(contexts)
-        ]
+        pass
 
     def _tok_function(self, raw_dataset, args: TCTrainArgs, file_type: str) -> Dataset:
 
-        def __preprocess_function(case):
-            pass
-
-        tok_dataset = raw_dataset.map(
-            __preprocess_function,
-            batched=True,
-            remove_columns=["text", "label"],
-            desc="Tokenizing data"
-        )
-
-        return tok_dataset
+        pass
 
     def _get_data(self, filepath, test_data=False):
-        contexts = []
-        labels = []
-        with open(filepath, newline='', encoding="utf-8") as csv_file:
-            reader = csv.DictReader(csv_file)
-            for row in reader:
-                contexts.append(row['text'])
-                if not test_data:
-                    labels.append(int(row['label']))
-        csv_file.close()
-
-        if not test_data:
-            return contexts, labels
-        return contexts
+        pass
 
     def _get_model_components(self, model_name_path,  use_auth_token, trust_remote_code, model_class):
         # HappyTextClassification is the only class that overwrites

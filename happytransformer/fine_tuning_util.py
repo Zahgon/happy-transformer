@@ -16,42 +16,11 @@ from happytransformer.args import GENTrainArgs, WPTrainArgs, GENEvalArgs, WPEval
 # Used for text gen and mlm fine-tuning.
 def tok_text_gen_mlm(tokenizer: PreTrainedTokenizer, dataset: Dataset, args: Union[GENTrainArgs, WPTrainArgs, GENEvalArgs, WPEvalArgs],  mlm: bool=True) -> Dataset:
     #todo set to args.max_length
-    if args.max_length is None:
-        max_input_length = tokenizer.model_max_length
-    else:
-        max_input_length= args.max_length
-
-    def tokenize_function(example):
-        pass
-
-    tokenized_dataset = dataset.map(tokenize_function, batched=True,
-                                      remove_columns=["text"])
-
-    def group_texts(examples):
-        pass
-
-    tokenized_dataset = tokenized_dataset.map(
-        group_texts,
-        batched=True)
-
-
-    return tokenized_dataset
+    pass
 
 
 def csv_tok_text_gen_mlm(tokenizer: PreTrainedTokenizer, dataset: Dataset, args: Union[GENTrainArgs, WPTrainArgs, GENEvalArgs, WPEvalArgs],  mlm=True) -> Dataset:
-    if args.max_length is None:
-        max_input_length = tokenizer.model_max_length
-    else:
-        max_input_length = args.max_length
-
-    def tokenize_function(example):
-        pass
-
-    dataset= dataset.map(tokenize_function,
-                batched=True,
-                remove_columns=["text"])
-
-    return dataset
+    pass
 
 @dataclass
 class EvalResult:

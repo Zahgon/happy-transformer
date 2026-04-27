@@ -47,72 +47,22 @@ class HappyQuestionAnswering(HappyTransformer):
             -> List[QuestionAnsweringResult]:
 
         # loads pipeline if it hasn't been loaded already.
-        self._load_pipeline()
-
-        pipeline_output = self._pipeline(context=context, question=question, top_k=top_k)
-        # transformers returns a single dictionary when top_k ==1.
-        # Our convention however is to have constant output format
-        answers = [pipeline_output] if top_k == 1 else pipeline_output
-
-        return [
-            QuestionAnsweringResult(
-                answer=answer["answer"],
-                score=answer["score"],
-                start=answer["start"],
-                end=answer["end"], )
-            for answer in answers
-        ]
+        pass
 
     def train(self, input_filepath, args: QATrainArgs = QATrainArgs(), eval_filepath: str = ""):
-        super(HappyQuestionAnswering, self).train(input_filepath, args, eval_filepath)
+        pass
 
     def eval(self, input_filepath, args=QAEvalArgs()) -> EvalResult:
 
-        return super(HappyQuestionAnswering, self).eval(input_filepath, args)
+        pass
 
     def test(self, input_filepath, args=QATestArgs()):
-        if type(args) == dict:
-            raise ValueError("As of version 2.5.0 dictionary inputs are not acceptable. Please provide a QATestArgs. ")
-
-        contexts, questions = self._get_data(input_filepath, test_data=True)
-
-        return [
-            self.answer_question(context, question)[0]
-            for context, question in
-            tqdm(zip(contexts, questions))
-        ]
+        pass
 
     def _tok_function(self, raw_dataset, args: QATrainArgs, file_type: str) -> Dataset:
 
-        def __preprocess_function(case):
-            pass
-
-        tok_dataset = raw_dataset.map(
-            __preprocess_function,
-            batched=False,
-            remove_columns=["context", "question", "answer_text", "answer_start"],
-            desc="Tokenizing data"
-        )
-
-        return tok_dataset
+        pass
 
     @staticmethod
     def _get_data(filepath, test_data=False):
-        contexts = []
-        questions = []
-        answers = []
-        with open(filepath, newline='', encoding="utf-8") as csv_file:
-            reader = csv.DictReader(csv_file)
-            for row in reader:
-                contexts.append(row['context'])
-                questions.append(row['question'])
-                if not test_data:
-                    answer = {}
-                    answer["answer_text"] = row['answer_text']
-                    answer["answer_start"] = int(row['answer_start'])
-                    answers.append(answer)
-        csv_file.close()
-
-        if not test_data:
-            return contexts, questions, answers
-        return contexts, questions
+        pass
